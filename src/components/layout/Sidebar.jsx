@@ -13,9 +13,10 @@ import { GiMilitaryFort, GiMedal } from 'react-icons/gi';
 import { useState, useEffect } from 'react';
 import NotificationsPanel from './NotificationsPanel';
 import { supabase } from '../../supabaseClient';
+import { MdSecurity } from 'react-icons/md';
 
 export default function Sidebar() {
-  const { user, logout, isAdmin, isInstrutor, isOfficer, userRankLevel } = useAuth();
+  const { user, logout, isAdmin, isInstrutor, isOfficer, userRankLevel, isCorregedoria } = useAuth();
   const { unreadCount, sendNotification } = useNotifications();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -104,7 +105,13 @@ export default function Sidebar() {
       ? [{ to: '/admin/medalhas', icon: <GiMedal />, label: 'Gerenciar Medalhas' }]
       : []),
     { to: '/admin/provas/supervisao', icon: <MdVideocam />, label: 'Supervisão de Provas' },
-  ];  const showAdmin = isAdmin || isInstrutor || isOfficer || user?.cpf === '41632';  const sidebarContent = (
+  ];
+  
+  const corregedoriaLinks = [
+    { to: '/admin/corregedoria', icon: <MdSecurity />, label: 'Corregedoria Interna' }
+  ];
+  
+  const showAdmin = isAdmin || isInstrutor || isOfficer || user?.cpf === '41632';  const sidebarContent = (
     <div className="flex flex-col h-full bg-mil-black/90 backdrop-blur-md">
       {/* Header / Emblema */}
       <div className="scanline-overlay px-4 pt-8 pb-6 border-b border-gray-800 relative shadow-md">
@@ -193,6 +200,28 @@ export default function Sidebar() {
                   className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                 >
                   <span className="nav-icon">{link.icon}</span>
+                  <span className="tracking-wide text-[13px]">{link.label}</span>
+                </NavLink>
+              ))}
+            </div>
+          </>
+        )}
+
+        {isCorregedoria && (
+          <>
+            <div className="my-4 mx-5 h-px bg-gradient-to-r from-transparent via-red-500/20 to-transparent" />
+            <p className="px-5 text-[10px] font-black uppercase tracking-[3px] text-red-500/70 mb-3">
+              Justiça & Disciplina
+            </p>
+            <div className="space-y-0.5">
+              {corregedoriaLinks.map(link => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''} hover:bg-red-500/10`}
+                >
+                  <span className="nav-icon text-red-500/70 group-hover:text-red-400">{link.icon}</span>
                   <span className="tracking-wide text-[13px]">{link.label}</span>
                 </NavLink>
               ))}

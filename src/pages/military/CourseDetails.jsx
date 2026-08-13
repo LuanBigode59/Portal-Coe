@@ -2,9 +2,12 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { courseService } from '../../services/courseService';
 import { examService } from '../../services/examService';
+import { proctorService } from '../../services/proctorService';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { getCourseIcon } from '../admin/ManageCourses';
+import StudentView from '../../components/proctoring/StudentView';
+import { supabase } from '../../supabaseClient';
 import {
   MdArrowBack,
   MdPlayCircle,
@@ -48,6 +51,11 @@ export default function CourseDetails() {
   const [modules, setModules] = useState([]);
   const [activeModuleId, setActiveModuleId] = useState(null);
   const [completedModules, setCompletedModules] = useState([]);
+  
+  // Proctoring States
+  const [session, setSession] = useState(null);
+  const [participation, setParticipation] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
@@ -72,6 +80,25 @@ export default function CourseDetails() {
           setActiveModuleId(courseModules[0].id);
         }
 
+        // Proctoring Check
+        if (user && user.id) {
+          const activeSession = await proctorService.getActiveSessionForCourse(id);
+          if (activeSession) {
+            setSession(activeSession);
+            const myPart = await proctorService.getMyParticipation(activeSession.id, user.id);
+            setParticipation(myPart);
+
+            if (!myPart || (myPart.status !== 'approved' && myPart.status !== 'taking_exam' && myPart.status !== 'paused')) {
+              sendNotification("Você precisa de autorização para acessar este curso.", "erro");
+              navigate(`/militar/cursos/${id}/espera`);
+              return;
+            }
+            if (myPart.status === 'paused') {
+              setIsPaused(true);
+            }
+          }
+        }
+
         const courseExams = await examService.getExamsByCourse(id);
         setExams(courseExams);
 
@@ -91,6 +118,72 @@ export default function CourseDetails() {
     }
     fetchData();
   }, [id, user]);
+
+  // Subscribe to Proctor DB Changes
+  useEffect(() => {
+    if (!session || !participation || !user) return;
+
+    const channel = supabase.channel(`course_proctor_${participation.id}`)
+      .on('postgres_changes', { 
+        event: 'UPDATE', 
+        schema: 'public', 
+        table: 'proctor_participants', 
+        filter: `id=eq.${participation.id}` 
+      }, (payload) => {
+        const newStatus = payload.new.status;
+        if (newStatus === 'paused') {
+          setIsPaused(true);
+          sendNotification("Seu acesso foi pausado pelo instrutor.", "aviso");
+        } else if (newStatus === 'taking_exam') {
+          setIsPaused(false);
+          sendNotification("Seu acesso foi liberado pelo instrutor.", "sucesso");
+        } else if (newStatus === 'terminated' || newStatus === 'rejected') {
+          sendNotification("Seu acesso foi revogado pelo instrutor.", "erro");
+          navigate(`/militar/cursos`);
+        }
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [session, participation, user, navigate, sendNotification]);
+
+  // Anti-Cheat Effect
+  useEffect(() => {
+    const handleVisibilityChange = async () => {
+      if (document.hidden) {
+        if (!loading && course && session && participation && !isPaused) {
+          proctorService.logEvent(session.id, participation.id, 'tab_hidden', 'warning');
+          try {
+            await proctorService.updateParticipantStatus(participation.id, 'paused');
+          } catch (e) {
+            console.error("Erro ao pausar acesso no banco:", e);
+          }
+          setIsPaused(true);
+          sendNotification("MODO ANTI-FRAUDE: Você saiu da aba. O acesso foi pausado.", "erro");
+        }
+      } else {
+        if (session && participation && user) {
+          try {
+            const currentPart = await proctorService.getMyParticipation(session.id, user.id);
+            if (currentPart) {
+              if (currentPart.status === 'taking_exam') setIsPaused(false);
+              else if (currentPart.status === 'terminated' || currentPart.status === 'rejected') navigate('/militar/cursos');
+              else if (currentPart.status === 'paused') setIsPaused(true);
+            }
+          } catch (e) {
+            console.error("Erro ao recuperar status do acesso:", e);
+          }
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [loading, course, session, participation, isPaused, navigate, sendNotification, user]);
 
   const activeModule = modules.find((m) => m.id === activeModuleId) || modules[0];
 
@@ -127,13 +220,36 @@ export default function CourseDetails() {
 
   return (
     <div className="animate-fadeIn pb-10">
-      {/* Voltar */}
-      <button
-        onClick={() => navigate('/militar/cursos')}
-        className="flex items-center gap-2 text-gray-500 hover:text-gold text-sm mb-6 transition-colors group"
-      >
-        <MdArrowBack className="group-hover:-translate-x-1 transition-transform" /> Voltar aos Cursos
-      </button>
+      {session && participation && (
+        <StudentView 
+          session={session} 
+          participantId={participation.id} 
+          onDisconnect={() => {
+            proctorService.logEvent(session.id, participation.id, 'connection_lost', 'critical');
+            proctorService.updateParticipantStatus(participation.id, 'paused');
+            setIsPaused(true);
+          }}
+        />
+      )}
+
+      {isPaused ? (
+        <div className="text-center py-20 bg-mil-black border border-orange-500/50 rounded-xl mt-8">
+          <MdWarning className="text-6xl text-orange-500 mx-auto mb-4" />
+          <h2 className="text-2xl font-black text-white mb-2">Acesso Pausado</h2>
+          <p className="text-gray-400 max-w-md mx-auto mb-6">
+            O seu acesso ao curso foi pausado pelo instrutor devido a uma irregularidade (ex: saída da aba, queda de conexão). Aguarde a liberação.
+          </p>
+          <div className="spinner mx-auto border-orange-500" />
+        </div>
+      ) : (
+        <>
+          {/* Voltar */}
+          <button
+            onClick={() => navigate('/militar/cursos')}
+            className="flex items-center gap-2 text-gray-500 hover:text-gold text-sm mb-6 transition-colors group"
+          >
+            <MdArrowBack className="group-hover:-translate-x-1 transition-transform" /> Voltar aos Cursos
+          </button>
 
       {/* ===== CABEÇALHO DO CURSO ===== */}
       <div
@@ -552,6 +668,8 @@ export default function CourseDetails() {
             })}
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

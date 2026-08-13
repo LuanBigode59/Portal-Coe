@@ -19,6 +19,7 @@ import Dashboard from './pages/military/Dashboard';
 import MyProfile from './pages/military/MyProfile';
 import Courses from './pages/military/Courses';
 import CourseDetails from './pages/military/CourseDetails';
+import CourseWaitingRoom from './pages/military/CourseWaitingRoom';
 import Exams from './pages/military/Exams';
 import ExamViewer from './pages/military/ExamViewer';
 import ExamWaitingRoom from './pages/military/ExamWaitingRoom';
@@ -60,11 +61,13 @@ import ManageGallery from './pages/admin/ManageGallery';
 import ProctorDashboard from './pages/admin/proctoring/ProctorDashboard';
 import ProctorSessionView from './pages/admin/proctoring/ProctorSessionView';
 
-// Corregedoria Pages
 import CorregedoriaLayout from './components/layout/CorregedoriaLayout';
 import CorregedoriaPanel from './pages/admin/corregedoria/CorregedoriaPanel';
 import ProcessosCorregedoria from './pages/admin/corregedoria/Processos';
 import ProcessoDetails from './pages/admin/corregedoria/ProcessoDetails';
+import CorregedoriaNovoProcedimento from './pages/admin/corregedoria/CorregedoriaNovoProcedimento';
+import CorregedoriaDepoimentos from './pages/admin/corregedoria/CorregedoriaDepoimentos';
+import CorregedoriaProvas from './pages/admin/corregedoria/CorregedoriaProvas';
 
 // Error Pages
 import NotFound from './pages/errors/NotFound';
@@ -106,6 +109,7 @@ export default function App() {
             <Route path="ficha" element={<MyProfile />} />
             <Route path="cursos" element={<Courses />} />
             <Route path="cursos/:id" element={<CourseDetails />} />
+            <Route path="cursos/:id/espera" element={<CourseWaitingRoom />} />
             <Route path="provas" element={<Exams />} />
             <Route path="provas/:id" element={<ExamViewer />} />
             <Route path="provas/:id/espera" element={<ExamWaitingRoom />} />
@@ -156,19 +160,18 @@ export default function App() {
           </Route>
 
           {/* Protected Corregedoria Area */}
-          <Route path="/corregedoria" element={
-            <ProtectedRoute roles={['coronel', 'tenente_coronel', 'major']}>
+          <Route path="/admin/corregedoria" element={
+            <ProtectedRoute>
               <CorregedoriaLayout />
             </ProtectedRoute>
           }>
             <Route index element={<CorregedoriaPanel />} />
-            <Route path="processos" element={<ProcessosCorregedoria />} />
-            <Route path="processos/:id" element={<ProcessoDetails />} />
-            <Route path="denuncias" element={<ProcessosCorregedoria />} />
-            <Route path="investigacoes" element={<ProcessosCorregedoria />} />
-            <Route path="advertencias" element={<ProcessosCorregedoria />} />
-            <Route path="exoneracoes" element={<ProcessosCorregedoria />} />
-            <Route path="arquivados" element={<ProcessosCorregedoria />} />
+            <Route path="procedimentos" element={<ProcessosCorregedoria />} />
+            <Route path="procedimentos/novo" element={<CorregedoriaNovoProcedimento />} />
+            <Route path="procedimentos/:id" element={<ProcessoDetails />} />
+            <Route path="depoimentos" element={<CorregedoriaDepoimentos />} />
+            <Route path="provas" element={<CorregedoriaProvas />} />
+            <Route path="arquivados" element={<ProcessosCorregedoria filterType="arquivados" />} />
           </Route>
 
           {/* 404 - Catch All */}

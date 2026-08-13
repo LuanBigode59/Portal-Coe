@@ -41,3 +41,6 @@ old_index_css.txt
 *.njsproj
 *.sln
 *.sw?
+
+# Local Netlify folder
+.netlify

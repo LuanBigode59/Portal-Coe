@@ -165,6 +165,9 @@ export function AuthProvider({ children }) {
   const isSoldado = userRankLevel >= 1 && userRankLevel <= 2;
   const isInstrutor = false; 
 
+  const corregedoriaRole = user?.perfil_corregedoria || null;
+  const isCorregedoria = !!corregedoriaRole || isAdmin;
+
   const hasPermission = (roles) => {
     if (!user) return false;
     return roles.includes(user.cargo);
@@ -180,7 +183,8 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider value={{
       user, loading, login, register, logout,
       isAdmin, isInstrutor, isOfficer, isNCO, isSoldado,
-      hasPermission, hasMinLevel, isCommandLevel, userRankLevel
+      hasPermission, hasMinLevel, isCommandLevel, userRankLevel,
+      isCorregedoria, corregedoriaRole
     }}>
       {!loading && children}
     </AuthContext.Provider>

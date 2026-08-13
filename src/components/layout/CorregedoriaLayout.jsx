@@ -1,25 +1,53 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { useNotifications } from '../../contexts/NotificationContext';
 import {
   MdDashboard, MdGavel, MdAssignment, MdSearch,
   MdWarning, MdBlock, MdArchive, MdArrowBack, MdClose, MdMenu
 } from 'react-icons/md';
 import { GiScales } from 'react-icons/gi';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { supabase } from '../../supabaseClient';
 
 export default function CorregedoriaLayout() {
-  const { user, logout } = useAuth();
+  const { user, logout, isCorregedoria } = useAuth();
+  const { sendNotification } = useNotifications();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (user && !isCorregedoria) {
+      navigate('/militar/dashboard', { replace: true });
+    }
+  }, [user, isCorregedoria, navigate]);
+
+  useEffect(() => {
+    // Subscrever a eventos de novos movimentos na Corregedoria
+    const subscription = supabase
+      .channel('corregedoria-notificacoes')
+      .on('postgres_changes', 
+        { event: 'INSERT', schema: 'public', table: 'internal_affairs_movements' }, 
+        (payload) => {
+          const newMovement = payload.new;
+          // Não notificar o próprio usuário que fez a ação
+          if (newMovement.user_id !== user?.id) {
+            sendNotification(`Novo andamento: ${newMovement.type}`, 'aviso');
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(subscription);
+    };
+  }, [sendNotification, user?.id]);
+
   const navLinks = [
-    { to: '/corregedoria', icon: <MdDashboard />, label: 'Painel Geral', end: true },
-    { to: '/corregedoria/denuncias', icon: <MdWarning />, label: 'Denúncias' },
-    { to: '/corregedoria/processos', icon: <MdAssignment />, label: 'Processos' },
-    { to: '/corregedoria/investigacoes', icon: <MdSearch />, label: 'Investigações' },
-    { to: '/corregedoria/advertencias', icon: <MdGavel />, label: 'Advertências' },
-    { to: '/corregedoria/exoneracoes', icon: <MdBlock />, label: 'Exonerações' },
-    { to: '/corregedoria/arquivados', icon: <MdArchive />, label: 'Arquivados' },
+    { to: '/admin/corregedoria', icon: <MdDashboard />, label: 'Visão Geral', end: true },
+    { to: '/admin/corregedoria/procedimentos', icon: <MdAssignment />, label: 'Procedimentos' },
+    { to: '/admin/corregedoria/depoimentos', icon: <MdGavel />, label: 'Depoimentos' },
+    { to: '/admin/corregedoria/provas', icon: <MdWarning />, label: 'Provas' },
+    { to: '/admin/corregedoria/arquivados', icon: <MdArchive />, label: 'Arquivados' },
   ];
 
   const sidebarContent = (

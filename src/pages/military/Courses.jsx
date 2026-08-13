@@ -113,7 +113,7 @@ export default function Courses() {
 
               {/* Botão Acessar Curso */}
               <button
-                onClick={() => navigate(`/militar/cursos/${course.id}`)}
+                onClick={() => navigate(`/militar/cursos/${course.id}/espera`)}
                 className="w-full py-4 bg-gradient-to-r from-army-green to-army-green-light border-t border-army-green-light/30 text-[12px] font-black text-white uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:from-army-green-light hover:to-green-500 hover:shadow-[0_0_20px_rgba(45,120,40,0.4)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer relative z-10"
               >
                 <MdPlayArrow className="text-base" />

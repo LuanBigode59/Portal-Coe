@@ -139,6 +139,21 @@ export const proctorService = {
 
   // === STUDENT METHODS ===
 
+  async getActiveSessionForCourse(courseId) {
+    // Student checks if there's an open session for their course
+    const { data, error } = await supabase
+      .from('proctor_sessions')
+      .select('*')
+      .eq('course_id', courseId)
+      .in('status', ['open', 'in_progress'])
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+      
+    if (error) throw error;
+    return data;
+  },
+
   async getActiveSessionForExam(examId) {
     // Student checks if there's an open session for their exam
     const { data, error } = await supabase

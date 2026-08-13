@@ -156,7 +156,6 @@ export default function ExamWaitingRoom() {
           {(!participation || participation.status === 'waiting_devices') && (
             <>
               <DeviceTest 
-                requireCamera={session.require_camera}
                 requireMicrophone={session.require_microphone}
                 requireScreenShare={session.require_screen_share}
                 onTestComplete={setIsReady}

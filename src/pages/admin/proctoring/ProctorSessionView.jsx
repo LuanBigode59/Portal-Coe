@@ -7,23 +7,20 @@ import { supabase } from '../../../supabaseClient';
 import { 
   LiveKitRoom, 
   VideoTrack, 
-  AudioTrack,
   useTracks,
   useParticipants,
   RoomAudioRenderer
 } from '@livekit/components-react';
 import { Track } from 'livekit-client';
 import '@livekit/components-styles';
-import { MdArrowBack, MdCheck, MdClose, MdWarning, MdPause, MdPlayArrow, MdVideocamOff, MdScreenShare, MdFullscreen } from 'react-icons/md';
+import { MdArrowBack, MdCheck, MdClose, MdWarning, MdPause, MdPlayArrow, MdScreenShare, MdFullscreen } from 'react-icons/md';
 
 const serverUrl = 'wss://your-livekit-server.livekit.cloud'; // In a real scenario, this would be env var
 
 function ParticipantTile({ livekitParticipant, dbParticipant, onApprove, onReject, onPause, onInvalidate, onExpand }) {
   // Unconditional hook calls
-  const allCameraTracks = useTracks([Track.Source.Camera]);
   const allScreenTracks = useTracks([Track.Source.ScreenShare]);
 
-  const cameraTrack = livekitParticipant ? allCameraTracks.find(t => t.participant.identity === livekitParticipant.identity) : null;
   const screenTrack = livekitParticipant ? allScreenTracks.find(t => t.participant.identity === livekitParticipant.identity) : null;
 
   return (
@@ -62,23 +59,9 @@ function ParticipantTile({ livekitParticipant, dbParticipant, onApprove, onRejec
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 h-32 bg-black rounded-lg overflow-hidden group">
+      <div className="h-32 bg-black rounded-lg overflow-hidden group">
         <div 
-          className="relative border-r border-gray-800 flex items-center justify-center bg-gray-900 group/cam cursor-pointer transition-colors hover:bg-gray-800"
-          onClick={() => onExpand(dbParticipant.student_id, 'camera')}
-        >
-          {cameraTrack?.publication?.track ? (
-            <VideoTrack trackRef={cameraTrack} className="w-full h-full object-cover" />
-          ) : (
-            <MdVideocamOff className="text-gray-700 text-2xl" />
-          )}
-          <div className="absolute bottom-1 left-1 bg-black/60 px-1.5 py-0.5 rounded text-[9px] text-white">Câmera</div>
-          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover/cam:opacity-100 flex items-center justify-center transition-opacity">
-            <MdFullscreen className="text-white text-3xl drop-shadow-lg" />
-          </div>
-        </div>
-        <div 
-          className="relative flex items-center justify-center bg-gray-900 group/screen cursor-pointer transition-colors hover:bg-gray-800"
+          className="relative h-full flex items-center justify-center bg-gray-900 group/screen cursor-pointer transition-colors hover:bg-gray-800"
           onClick={() => onExpand(dbParticipant.student_id, 'screen')}
         >
           {screenTrack?.publication?.track ? (
@@ -162,12 +145,11 @@ function RoomContent({ session, dbParticipants, onApprove, onReject, onPause, on
 }
 
 function ExpandedVideoModal({ expandedVideo, onClose }) {
-  const allCameraTracks = useTracks([Track.Source.Camera]);
   const allScreenTracks = useTracks([Track.Source.ScreenShare]);
 
   if (!expandedVideo) return null;
 
-  const trackList = expandedVideo.type === 'camera' ? allCameraTracks : allScreenTracks;
+  const trackList = allScreenTracks;
   const track = trackList.find(t => t.participant.identity === expandedVideo.identity);
 
   return (
@@ -180,12 +162,12 @@ function ExpandedVideoModal({ expandedVideo, onClose }) {
           <VideoTrack trackRef={track} className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl border border-gray-800" />
         ) : (
           <div className="text-gray-500 flex flex-col items-center">
-            {expandedVideo.type === 'camera' ? <MdVideocamOff className="text-6xl mb-4" /> : <MdScreenShare className="text-6xl mb-4 opacity-50" />}
+            <MdScreenShare className="text-6xl mb-4 opacity-50" />
             <p className="text-lg">Vídeo indisponível ou desconectado</p>
           </div>
         )}
         <div className="mt-4 px-4 py-2 bg-gray-900 rounded-full border border-gray-800 text-gray-300 text-sm font-bold tracking-widest uppercase">
-          Visualizando {expandedVideo.type === 'camera' ? 'Câmera' : 'Tela'}
+          Visualizando Tela
         </div>
       </div>
     </div>

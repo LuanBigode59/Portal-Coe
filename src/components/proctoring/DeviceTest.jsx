@@ -1,44 +1,27 @@
 import { useState, useEffect, useRef } from 'react';
-import { MdCheckCircle, MdCancel, MdVideocam, MdMic, MdScreenShare, MdWarning } from 'react-icons/md';
+import { MdCheckCircle, MdCancel, MdMic, MdScreenShare, MdWarning } from 'react-icons/md';
 
 export default function DeviceTest({ 
-  requireCamera, 
   requireMicrophone, 
   requireScreenShare, 
   onTestComplete 
 }) {
-  const [cameraOk, setCameraOk] = useState(null);
   const [micOk, setMicOk] = useState(null);
   const [screenOk, setScreenOk] = useState(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const videoRef = useRef(null);
 
-  useEffect(() => {
-    return () => {
-      // Cleanup streams when unmounting
-      if (videoRef.current && videoRef.current.srcObject) {
-        videoRef.current.srcObject.getTracks().forEach(track => track.stop());
-      }
-    };
-  }, []);
-
-  const testCameraAndMic = async () => {
+  const testMic = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: requireCamera, 
+        video: false, 
         audio: requireMicrophone 
       });
-      
-      if (requireCamera) {
-        setCameraOk(true);
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-      }
       if (requireMicrophone) setMicOk(true);
+      
+      // Stop the mic stream immediately after testing
+      stream.getTracks().forEach(track => track.stop());
     } catch (err) {
-      console.error("Camera/Mic test failed:", err);
-      if (requireCamera) setCameraOk(false);
+      console.error("Mic test failed:", err);
       if (requireMicrophone) setMicOk(false);
     }
   };
@@ -56,11 +39,10 @@ export default function DeviceTest({
   };
 
   const checkCompletion = () => {
-    const isCameraReady = !requireCamera || cameraOk === true;
     const isMicReady = !requireMicrophone || micOk === true;
     const isScreenReady = !requireScreenShare || screenOk === true;
     
-    if (isCameraReady && isMicReady && isScreenReady && termsAccepted) {
+    if (isMicReady && isScreenReady && termsAccepted) {
       onTestComplete(true);
     } else {
       onTestComplete(false);
@@ -69,7 +51,7 @@ export default function DeviceTest({
 
   useEffect(() => {
     checkCompletion();
-  }, [cameraOk, micOk, screenOk, termsAccepted]);
+  }, [micOk, screenOk, termsAccepted]);
 
   return (
     <div className="bg-[#111] p-6 rounded-xl border border-gray-800 space-y-6">
@@ -77,26 +59,6 @@ export default function DeviceTest({
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
-          {requireCamera && (
-            <div className="flex items-center justify-between p-3 rounded-lg bg-mil-black border border-gray-800">
-              <div className="flex items-center gap-3">
-                <MdVideocam className="text-xl text-gray-400" />
-                <div>
-                  <p className="text-sm font-bold text-white">Câmera</p>
-                  <p className="text-xs text-gray-500">Obrigatório</p>
-                </div>
-              </div>
-              <div>
-                {cameraOk === null ? (
-                  <button onClick={testCameraAndMic} className="btn-gold text-xs !py-1 !px-3">Testar</button>
-                ) : cameraOk ? (
-                  <MdCheckCircle className="text-2xl text-green-500" />
-                ) : (
-                  <MdCancel className="text-2xl text-red-500" />
-                )}
-              </div>
-            </div>
-          )}
 
           {requireMicrophone && (
             <div className="flex items-center justify-between p-3 rounded-lg bg-mil-black border border-gray-800">
@@ -109,7 +71,7 @@ export default function DeviceTest({
               </div>
               <div>
                 {micOk === null ? (
-                  <button onClick={testCameraAndMic} className="btn-gold text-xs !py-1 !px-3">Testar</button>
+                  <button onClick={testMic} className="btn-gold text-xs !py-1 !px-3">Testar</button>
                 ) : micOk ? (
                   <MdCheckCircle className="text-2xl text-green-500" />
                 ) : (
@@ -140,15 +102,6 @@ export default function DeviceTest({
             </div>
           )}
         </div>
-
-        <div>
-          {requireCamera && (
-            <div className="h-48 w-full bg-black rounded-lg overflow-hidden border border-gray-700 flex items-center justify-center relative">
-              <video ref={videoRef} autoPlay playsInline muted className="h-full w-full object-cover" />
-              {!cameraOk && <p className="text-gray-500 text-sm absolute">Prévia da Câmera</p>}
-            </div>
-          )}
-        </div>
       </div>
 
       <div className="bg-orange-500/10 border border-orange-500/30 p-4 rounded-lg mt-6">
@@ -157,9 +110,9 @@ export default function DeviceTest({
           <p>Ao solicitar autorização, você concorda que:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>A avaliação será supervisionada em tempo real por um instrutor.</li>
-            <li>O compartilhamento de câmera, microfone e tela devem permanecer ativos durante toda a prova.</li>
+            <li>O compartilhamento de microfone e tela devem permanecer ativos durante todo o tempo.</li>
             <li>Interrupções na conexão ou saída da página (troca de abas) serão registradas e poderão invalidar sua tentativa.</li>
-            <li>O instrutor responsável tem autonomia para pausar ou cancelar sua prova caso identifique irregularidades.</li>
+            <li>O instrutor responsável tem autonomia para pausar ou cancelar sua sessão caso identifique irregularidades.</li>
           </ul>
         </div>
         <label className="flex items-start gap-3 cursor-pointer">
@@ -170,7 +123,7 @@ export default function DeviceTest({
             className="mt-1 accent-gold w-4 h-4" 
           />
           <span className="text-sm font-bold text-white">
-            Li e aceito os termos para a realização desta prova supervisionada.
+            Li e aceito os termos para a realização desta sessão supervisionada.
           </span>
         </label>
       </div>

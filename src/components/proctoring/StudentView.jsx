@@ -16,9 +16,6 @@ function StudentPublisher({ session }) {
   useEffect(() => {
     async function publishTracks() {
       try {
-        if (session.require_camera) {
-          await localParticipant.setCameraEnabled(true);
-        }
         if (session.require_microphone) {
           await localParticipant.setMicrophoneEnabled(true);
         }
@@ -37,7 +34,6 @@ function StudentPublisher({ session }) {
     return () => {
       // Cleanup tracks if component unmounts
       if (localParticipant) {
-        localParticipant.setCameraEnabled(false);
         localParticipant.setMicrophoneEnabled(false);
         localParticipant.setScreenShareEnabled(false);
       }
@@ -69,7 +65,7 @@ export default function StudentView({ session, participantId, onDisconnect, onPa
 
   return (
     <LiveKitRoom
-      video={session.require_camera}
+      video={false}
       audio={session.require_microphone}
       screen={session.require_screen_share}
       token={token}

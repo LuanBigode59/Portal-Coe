@@ -23,7 +23,7 @@ export default function ProctorDashboard() {
     exam_id: '',
     title: '',
     max_participants: 50,
-    require_camera: true,
+    require_camera: false,
     require_microphone: true,
     require_screen_share: true,
     disconnect_tolerance_seconds: 30
@@ -65,10 +65,10 @@ export default function ProctorDashboard() {
 
   const handleCreateSession = async (e) => {
     e.preventDefault();
-    if (!formData.exam_id) return sendNotification("Selecione uma prova", "erro");
+    if (!formData.course_id) return sendNotification("Selecione um curso", "erro");
 
     try {
-      const roomName = `proctor-${formData.exam_id}-${Date.now()}`;
+      const roomName = `proctor-${formData.course_id}-${Date.now()}`;
       
       const newSession = await proctorService.createSession({
         ...formData,
@@ -223,15 +223,14 @@ export default function ProctorDashboard() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Prova</label>
+                <label className="block text-sm text-gray-400 mb-1">Prova (Opcional)</label>
                 <select 
-                  required
                   value={formData.exam_id}
                   onChange={e => setFormData({...formData, exam_id: e.target.value})}
                   className="mil-input w-full"
                   disabled={!formData.course_id}
                 >
-                  <option value="">Selecione a prova...</option>
+                  <option value="">Nenhuma / Apenas Curso</option>
                   {exams.map(e => <option key={e.id} value={e.id}>{e.titulo}</option>)}
                 </select>
               </div>
@@ -262,10 +261,6 @@ export default function ProctorDashboard() {
               </div>
 
               <div className="space-y-2 pt-2 border-t border-gray-800">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={formData.require_camera} onChange={e => setFormData({...formData, require_camera: e.target.checked})} className="accent-gold" />
-                  <span className="text-sm text-gray-300">Exigir Câmera</span>
-                </label>
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={formData.require_microphone} onChange={e => setFormData({...formData, require_microphone: e.target.checked})} className="accent-gold" />
                   <span className="text-sm text-gray-300">Exigir Microfone</span>

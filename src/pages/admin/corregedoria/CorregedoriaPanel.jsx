@@ -1,16 +1,105 @@
 import { useState, useEffect } from 'react';
 import { MdAssignment, MdGavel, MdWarning, MdBlock, MdSearch, MdTrendingUp, MdHistory } from 'react-icons/md';
 import { GiScales } from 'react-icons/gi';
+import { supabase } from '../../../supabaseClient';
+import { useNavigate } from 'react-router-dom';
 
 export default function CorregedoriaPanel() {
+  const navigate = useNavigate();
   const [stats, setStats] = useState({
-    emAndamento: 12,
-    concluidos: 45,
-    denuncias: 8,
-    advertencias: 23
+    emAndamento: 0,
+    concluidos: 0,
+    denuncias: 0,
+    advertencias: 0
   });
 
-  const [loading, setLoading] = useState(false);
+  const [recentMovements, setRecentMovements] = useState([]);
+  const [alertas, setAlertas] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      setLoading(true);
+      try {
+        // Fetch KPIs
+        const { data: casesData } = await supabase.from('internal_affairs_cases').select('status, type, origin, created_at');
+        
+        if (casesData) {
+          const emAndamento = casesData.filter(c => c.status === 'Em Andamento' || c.status === 'Em Fase de Recurso').length;
+          const concluidos = casesData.filter(c => c.status === 'Arquivado' || c.status === 'Decisão Aplicada').length;
+          const denunciasCount = casesData.filter(c => c.origin === 'Denúncia Anônima' && (c.status === 'Em Andamento' || c.status === 'Aguardando Decisão')).length;
+          const advertencias = casesData.filter(c => c.status === 'Decisão Aplicada').length;
+
+          setStats({ emAndamento, concluidos, denuncias: denunciasCount, advertencias });
+
+          // Gerar Alertas Dinâmicos
+          const novosAlertas = [];
+          
+          // 1. Processos Antigos
+          const thirtyDaysAgo = new Date();
+          thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+          
+          const atrasados = casesData.filter(c => 
+            (c.status === 'Em Andamento') && 
+            new Date(c.created_at) < thirtyDaysAgo
+          );
+          
+          if (atrasados.length > 0) {
+            novosAlertas.push({
+              id: 'prazos',
+              tipo: 'erro',
+              titulo: 'Prazos Vencendo',
+              mensagem: `Existem ${atrasados.length} processo(s) em andamento abertos há mais de 30 dias.`
+            });
+          }
+
+          // 2. Volume de Denúncias Ativas
+          if (denunciasCount > 5) {
+            novosAlertas.push({
+              id: 'denuncias',
+              tipo: 'aviso',
+              titulo: 'Acúmulo de Denúncias',
+              mensagem: `Há um alto volume (${denunciasCount}) de denúncias ativas necessitando de triagem ou apuração.`
+            });
+          }
+
+          if (novosAlertas.length === 0) {
+            novosAlertas.push({
+              id: 'ok',
+              tipo: 'ok',
+              titulo: 'Tudo Regular',
+              mensagem: 'Nenhum alerta crítico de prazos ou volume no momento.'
+            });
+          }
+          
+          setAlertas(novosAlertas);
+        }
+
+        // Fetch Recent Activity
+        const { data: movData } = await supabase
+          .from('internal_affairs_movements')
+          .select(`
+            id,
+            type,
+            description,
+            created_at,
+            case:internal_affairs_cases(number, status)
+          `)
+          .order('created_at', { ascending: false })
+          .limit(5);
+
+        if (movData) {
+          setRecentMovements(movData);
+        }
+      } catch (err) {
+        console.error("Error loading dashboard data:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchDashboardData();
+  }, []);
 
   return (
     <div className="animate-fadeIn pb-10">
@@ -51,29 +140,34 @@ export default function CorregedoriaPanel() {
           </h2>
           
           <div className="space-y-4">
-            {[
-              { id: 'IPM-2026/04', desc: 'Depoimento adicionado ao processo.', time: 'Há 2 horas', status: 'Em Investigação' },
-              { id: 'DEN-2026/12', desc: 'Nova denúncia anônima registrada.', time: 'Há 5 horas', status: 'Triagem' },
-              { id: 'SAD-2026/01', desc: 'Processo concluído. Advertência grave aplicada.', time: 'Ontem', status: 'Concluído' },
-              { id: 'IPM-2025/89', desc: 'Processo arquivado por falta de provas.', time: 'Ontem', status: 'Arquivado' },
-            ].map((mov, i) => (
-              <div key={i} className="flex gap-4 items-start border-l-2 border-red-900/50 pl-3">
+            {loading ? (
+              <p className="text-xs text-gray-500 py-4">Carregando atividades...</p>
+            ) : recentMovements.length === 0 ? (
+              <p className="text-xs text-gray-500 py-4">Nenhuma movimentação registrada.</p>
+            ) : recentMovements.map((mov, i) => (
+              <div key={mov.id || i} className="flex gap-4 items-start border-l-2 border-red-900/50 pl-3">
                 <div className="flex-1">
                   <div className="flex justify-between items-start mb-1">
-                    <span className="text-xs font-black text-red-400">{mov.id}</span>
-                    <span className="text-[9px] text-gray-600 font-mono">{mov.time}</span>
+                    <span className="text-xs font-black text-red-400">{mov.case?.number || 'Novo Processo'}</span>
+                    <span className="text-[9px] text-gray-600 font-mono">
+                      {new Date(mov.created_at).toLocaleString('pt-BR')}
+                    </span>
                   </div>
-                  <p className="text-[11px] text-gray-300 leading-relaxed">{mov.desc}</p>
+                  <p className="text-[11px] text-gray-300 leading-relaxed font-bold">{mov.type}</p>
+                  <p className="text-[10px] text-gray-500 leading-relaxed mb-1">{mov.description}</p>
                   <span className="inline-block mt-1 text-[8px] uppercase tracking-widest font-bold text-gray-500 bg-gray-900 px-2 py-0.5 rounded border border-gray-800">
-                    {mov.status}
+                    {mov.case?.status || 'Registrado'}
                   </span>
                 </div>
               </div>
             ))}
           </div>
           
-          <button className="w-full mt-5 py-2 border border-red-900/30 text-red-500 text-[10px] uppercase tracking-widest font-bold hover:bg-red-900/10 transition-colors rounded">
-            Ver Todo o Histórico
+          <button 
+            onClick={() => navigate('/admin/corregedoria/procedimentos')}
+            className="w-full mt-5 py-2 border border-red-900/30 text-red-500 text-[10px] uppercase tracking-widest font-bold hover:bg-red-900/10 transition-colors rounded"
+          >
+            Ver Processos
           </button>
         </div>
 
@@ -84,15 +178,30 @@ export default function CorregedoriaPanel() {
           </h2>
 
           <div className="space-y-3">
-            <div className="bg-red-950/30 border border-red-900/50 p-3 rounded">
-              <h3 className="text-[10px] font-black text-red-400 uppercase tracking-widest mb-1">Prazos Vencendo</h3>
-              <p className="text-[10px] text-gray-400">O processo IPM-2026/02 atinge o prazo máximo de instrução em 2 dias.</p>
-            </div>
-            
-            <div className="bg-choque-yellow/10 border border-choque-yellow/30 p-3 rounded">
-              <h3 className="text-[10px] font-black text-choque-yellow uppercase tracking-widest mb-1">Acúmulo de Denúncias</h3>
-              <p className="text-[10px] text-gray-400">Houve um aumento de 15% nas denúncias de conduta na Rocam neste mês.</p>
-            </div>
+            {alertas.map(alerta => {
+              let bgClass = "bg-gray-900/30 border-gray-800";
+              let titleClass = "text-gray-400";
+              
+              if (alerta.tipo === 'erro') {
+                bgClass = "bg-red-950/30 border-red-900/50";
+                titleClass = "text-red-400";
+              } else if (alerta.tipo === 'aviso') {
+                bgClass = "bg-choque-yellow/10 border-choque-yellow/30";
+                titleClass = "text-choque-yellow";
+              } else if (alerta.tipo === 'ok') {
+                bgClass = "bg-army-green/10 border-army-green/30";
+                titleClass = "text-army-green";
+              }
+
+              return (
+                <div key={alerta.id} className={`border p-3 rounded ${bgClass}`}>
+                  <h3 className={`text-[10px] font-black uppercase tracking-widest mb-1 ${titleClass}`}>
+                    {alerta.titulo}
+                  </h3>
+                  <p className="text-[10px] text-gray-400">{alerta.mensagem}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
