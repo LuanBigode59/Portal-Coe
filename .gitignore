@@ -23,9 +23,19 @@ dist-ssr
 create_tables.js
 list_auth_users.js
 delete_admin.js
+alter_tables_anonimo.js
+check_chat_policy.js
+create_fardamentos.js
+create_ponto_table.js
+setup_new_tables.js
+test_chat_insert.js
+test_db.js
+test_ponto.js
+update_fardamentos_table.js
 *.sql
 
 # Temporary/utility files
+temp_zip_design/
 extracted_files*.txt
 css_chunks.txt
 old_index_css.txt
