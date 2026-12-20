@@ -50,7 +50,7 @@ export default function About() {
   ];
 
   const timeline = [
-    { year: '2024', title: 'Fundação', desc: 'Criação do 2º Batalhão de Polícia de Choque Anchieta.' },
+    { year: '2024', title: 'Fundação', desc: 'Criação do 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais).' },
     { year: '2024', title: 'Primeira Operação', desc: 'Operação Sentinela — primeira grande operação do batalhão.' },
     { year: '2025', title: 'Expansão', desc: 'Crescimento do efetivo e estruturação das companhias.' },
     { year: '2026', title: 'Portal Oficial', desc: 'Lançamento do portal de gestão e instrução digital.' },
@@ -69,8 +69,8 @@ export default function About() {
             Sobre o <span className="text-gold-gradient">Batalhão</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto leading-relaxed animate-fadeInUp" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
-            O 2º Batalhão de Polícia de Choque Anchieta é uma unidade de elite especializada em controle de distúrbios, 
-            operações táticas especiais e policiamento de choque.
+            O 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais) é uma unidade de elite especializada em operações táticas especiais, 
+            comandos e policiamento de choque.
           </p>
         </div>
       </section>

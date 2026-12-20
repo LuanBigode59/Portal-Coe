@@ -1,7 +1,7 @@
 # PLANO DE IMPLEMENTAÇÃO DA CORREGEDORIA INTERNA
 
 ## 1. Resumo do Sistema Atual
-O sistema atual é um portal administrativo militar para o 2º Batalhão de Choque, desenvolvido em React (Vite) no frontend e utilizando Supabase como backend as a service (autenticação, banco de dados PostgreSQL e storage) hospedado na Netlify. O sistema de autenticação classifica os perfis em hierarquias militares (Soldados, NCOs, Oficiais, Comando e Admins), validando permissões baseado em patentes e funções. Possui funcionalidades como bater ponto, escalar serviço, relatórios, cursos, provas, proctoring (LiveKit) e notificações em tempo real. O design utiliza TailwindCSS, focando num tema escuro com tons verde militar e dourado (cores institucionais).
+O sistema atual é um portal administrativo militar para o 4º BPChq — COE (Comandos e Operações Especiais), desenvolvido em React (Vite) no frontend e utilizando Supabase como backend as a service (autenticação, banco de dados PostgreSQL e storage) hospedado na Netlify. O sistema de autenticação classifica os perfis em hierarquias militares (Soldados, NCOs, Oficiais, Comando e Admins), validando permissões baseado em patentes e funções. Possui funcionalidades como bater ponto, escalar serviço, relatórios, cursos, provas, proctoring (LiveKit) e notificações em tempo real. O design utiliza TailwindCSS, focando num tema escuro com tons verde militar e dourado (cores institucionais).
 
 ## 2. Arquivos e Tecnologias Existentes
 - **Frontend**: React 18, Vite, React Router, TailwindCSS.

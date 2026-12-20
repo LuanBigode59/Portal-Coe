@@ -68,8 +68,8 @@ export default function Login() {
               <h1 className="text-gold font-black text-sm tracking-[2px] uppercase text-center">Portal Oficial</h1>
               <p className="text-gold-light/80 text-[9px] tracking-[3px] uppercase mt-1 mb-2 text-center">Acesso Militar</p>
               <div className="w-full h-px bg-gradient-to-r from-transparent via-army-green to-transparent my-2" />
-              <h2 className="text-gray-200 font-bold text-base tracking-[2px] text-center mt-1">2º BP CHOQUE</h2>
-              <p className="text-army-green-light font-semibold text-[10px] tracking-[4px] uppercase mt-0.5 text-center">Anchieta</p>
+              <h2 className="text-gray-200 font-bold text-base tracking-[2px] text-center mt-1">4º BPChq — COE</h2>
+              <p className="text-army-green-light font-semibold text-[10px] tracking-[2px] uppercase mt-0.5 text-center">Comandos e Operações Especiais</p>
             </div>
 
             {/* Toggle */}

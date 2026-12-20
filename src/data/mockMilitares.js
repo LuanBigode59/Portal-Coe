@@ -25,7 +25,7 @@ export const initialMilitares = [
       { nome: 'Medalha Sangue de Heróis', data: '2023-11-15' },
       { nome: 'Mérito Policial Militar', data: '2025-05-24' }
     ],
-    observacoes: 'Comandante Geral do 2º Batalhão de Polícia de Choque. Conduta exemplar.',
+    observacoes: 'Comandante Geral do 4º BPChq — COE (Comandos e Operações Especiais). Conduta exemplar.',
     historico: [
       { data: new Date().toISOString(), tipo: 'Registro', descricao: 'Sistema inicializado.' }
     ]
@@ -102,7 +102,7 @@ export const initialMilitares = [
     condecoracoes: [],
     observacoes: 'Militar em período de estágio.',
     historico: [
-      { data: '2024-05-15T10:00:00Z', tipo: 'Ingresso', descricao: 'Ingresso no 2º BP Choque.' }
+      { data: '2024-05-15T10:00:00Z', tipo: 'Ingresso', descricao: 'Ingresso no 4º BPChq — COE.' }
     ]
   }
 ];
@@ -130,7 +130,7 @@ export const addMilitar = (militarData) => {
     promocoes: [],
     condecoracoes: [],
     historico: [
-      { data: new Date().toISOString(), tipo: 'Ingresso', descricao: 'Ingresso no 2º BP Choque.' }
+      { data: new Date().toISOString(), tipo: 'Ingresso', descricao: 'Ingresso no 4º BPChq — COE.' }
     ]
   };
   currentMilitares = [...currentMilitares, novoMilitar];

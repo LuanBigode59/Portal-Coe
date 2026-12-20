@@ -1,7 +1,7 @@
-// ========== CONSTANTES DO SISTEMA — 2º BP CHOQUE ==========
+// ========== CONSTANTES DO SISTEMA — 4º BPChq COE ==========
 
-export const APP_NAME = '2º BP CHOQUE Anchieta';
-export const APP_FULL_NAME = '2º Batalhão de Polícia de Choque Anchieta';
+export const APP_NAME = '4º BPChq COE';
+export const APP_FULL_NAME = '4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais)';
 export const APP_VERSION = 'v2.0.0';
 export const APP_YEAR = '2026';
 

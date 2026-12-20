@@ -31,7 +31,7 @@ export default function Maintenance() {
         </div>
 
         <p className="text-sm text-gray-400 max-w-sm mb-2 leading-relaxed">
-          O Portal Oficial do 2º Batalhão de Polícia de Choque Anchieta está temporariamente 
+          O Portal Oficial do 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais) está temporariamente 
           indisponível para manutenção programada.
         </p>
         <p className="text-xs text-gray-600 mb-8">
@@ -44,7 +44,7 @@ export default function Maintenance() {
         </div>
 
         <div className="mt-8 text-[10px] font-mono text-gray-800 uppercase tracking-widest">
-          2º BP CHOQUE ANCHIETA — PMESP
+          4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS — PMESP
         </div>
         <div className="mt-2 text-[9px] text-gray-800 uppercase tracking-[4px]">
           DISCIPLINA • HONRA • CORAGEM • LEALDADE

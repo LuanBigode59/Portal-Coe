@@ -40,7 +40,7 @@ export default function ManageExonerated() {
       return;
     }
     
-    if (window.confirm(`Confirma a REINTEGRAÇÃO do militar ${nome} ao 2º BP Choque?\n\nO militar poderá voltar a acessar o sistema.`)) {
+    if (window.confirm(`Confirma a REINTEGRAÇÃO do militar ${nome} ao 4º BPChq — COE?\n\nO militar poderá voltar a acessar o sistema.`)) {
       setReintegrando(id);
       try {
         await userService.reintegrateMilitar(id);

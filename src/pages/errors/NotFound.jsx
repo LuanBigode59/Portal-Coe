@@ -39,7 +39,7 @@ export default function NotFound() {
           A página solicitada não existe ou foi removida do sistema.
         </p>
         <p className="text-[10px] font-mono text-gray-700 uppercase tracking-widest mb-8">
-          2º BP CHOQUE ANCHIETA — ERRO DE NAVEGAÇÃO
+          4º BPChq COE — ERRO DE NAVEGAÇÃO
         </p>
 
         {/* Divider */}

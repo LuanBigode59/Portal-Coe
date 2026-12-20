@@ -69,7 +69,7 @@ export default function VerifyCertificate() {
       <header className="border-b border-gray-900 bg-mil-dark py-4 px-6 flex items-center gap-3">
         <img src="/logos/logo.png" alt="Logo" className="w-full h-full object-contain text-gold text-2xl" />
         <div>
-          <h1 className="text-sm font-black text-white uppercase tracking-widest">2º BP CHOQUE ANCHIETA</h1>
+          <h1 className="text-sm font-black text-white uppercase tracking-widest">4º BPChq — COE</h1>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest">Portal de Verificação de Certificados</p>
         </div>
       </header>
@@ -187,7 +187,7 @@ export default function VerifyCertificate() {
                 <div className="border-t border-gray-800 pt-4 text-center">
                   <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Documento homologado por</p>
                   <p className="text-sm font-black text-gold">Ten. Cel. Luan Bigode</p>
-                  <p className="text-[10px] text-gray-500">Comando Geral — 2º BP CHOQUE Anchieta</p>
+                  <p className="text-[10px] text-gray-500">Comando Geral — 4º BPChq COE</p>
                 </div>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function VerifyCertificate() {
       </main>
 
       <footer className="border-t border-gray-900 py-4 text-center text-[10px] text-gray-700 uppercase tracking-widest">
-        2º Batalhão de Polícia de Choque Anchieta • Disciplina • Honra • Coragem • Lealdade
+        4º BPChq COE — Comandos e Operações Especiais • Disciplina • Honra • Coragem • Lealdade
       </footer>
     </div>
   );

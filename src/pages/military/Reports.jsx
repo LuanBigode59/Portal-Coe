@@ -75,7 +75,7 @@ export default function Reports() {
 
       // Assinatura automática para RSO ficar disponível imediatamente
       await signatureService.signDocument(newDoc.id, {
-        nome: "Comando do 2º BP Choque",
+        nome: "Comando do 4º BPChq — COE",
         patente: "Auto-Homologação do Sistema"
       });
 
@@ -122,7 +122,7 @@ export default function Reports() {
       doc.setFontSize(14);
       doc.text("RELATÓRIO DE SERVIÇO OPERACIONAL — RSO", 105, 25, { align: "center" });
       doc.setFontSize(11);
-      doc.text("2º BATALHÃO DE POLÍCIA DE CHOQUE ANCHIETA — ELITE SP", 105, 32, { align: "center" });
+      doc.text("4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS", 105, 32, { align: "center" });
 
       doc.setDrawColor(40, 40, 40);
       doc.line(15, 38, 195, 38);
@@ -132,7 +132,7 @@ export default function Reports() {
       doc.setFontSize(10);
       doc.text(`RSO Nº ${report.id.substring(0, 6).toUpperCase()}`, 20, 48);
       doc.text(`Data do Serviço: ${d.dataServico || 'N/A'}`, 20, 54);
-      doc.text(`Origem: Comando do 2º BP Choque Anchieta`, 20, 60);
+      doc.text(`Origem: Comando do 4º BPChq — COE`, 20, 60);
       doc.text(`Oficial Responsável: ${d.autor_nome || 'N/A'}`, 20, 66);
 
       let y = 76;
@@ -195,7 +195,7 @@ export default function Reports() {
       addSection("VII — ENCERRAMENTO", [
         "O presente Relatório de Serviço Operacional é publicado para registro interno, ciência do comando e controle das atividades operacionais realizadas pela equipe em serviço.",
         "",
-        "Quartel do 2º BP Choque Anchieta — Elite SP",
+        "Quartel do 4º BPChq — COE (Comandos e Operações Especiais)",
         `Data: ${new Date(report.assinatura_data).toLocaleDateString('pt-BR')}`
       ]);
 
@@ -208,7 +208,7 @@ export default function Reports() {
       doc.setFont("helvetica", "bold");
       doc.setTextColor(201, 168, 76);
       doc.text("✯✯✯✯ | Tenente-Coronel PM", 105, y, { align: "center" });
-      doc.text("Comandante do 2º BP Choque Anchieta", 105, y + 5, { align: "center" });
+      doc.text("Comandante do 4º BPChq — COE", 105, y + 5, { align: "center" });
 
       // Linha de assinatura
       doc.setDrawColor(100, 100, 100);

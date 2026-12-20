@@ -54,7 +54,7 @@ export default function Recruitment() {
             <span className="text-choque-gradient">Recrutamento</span>
           </h1>
           <p className="text-gray-400 max-w-lg mx-auto">
-            Preencha o formulário abaixo para se candidatar a uma vaga no 2º Batalhão de Polícia de Choque Anchieta.
+            Preencha o formulário abaixo para se candidatar a uma vaga no 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais).
           </p>
         </div>
 

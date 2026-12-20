@@ -127,7 +127,7 @@ export default function MyCertificates() {
                   {selectedCert.cursos?.nome}
               </h2>
               <p className="text-center text-sm text-gray-400 mt-2">
-                 O seu certificado foi enviado no grupo do WhatsApp oficial do <strong>2º BPChq Anchieta</strong>.
+                 O seu certificado foi enviado no grupo do WhatsApp oficial do <strong>4º BPChq — COE</strong>.
               </p>
           </div>
         </div>

@@ -82,7 +82,7 @@ export default function Hierarchy() {
             Hierarquia <span className="text-gold-gradient">Militar</span>
           </h1>
           <p className="text-gray-500 max-w-2xl mx-auto">
-            Conheça cada posto e graduação do 2º Batalhão de Polícia de Choque Anchieta. 
+            Conheça cada posto e graduação do 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais). 
             Clique em uma patente para ver detalhes.
           </p>
         </div>

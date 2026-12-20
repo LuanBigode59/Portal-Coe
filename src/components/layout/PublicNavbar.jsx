@@ -31,8 +31,8 @@ export default function PublicNavbar() {
                 <img src="/logos/logo.png" alt="Logo" className="w-full h-full object-contain text-gold text-lg sm:text-xl drop-shadow-[0_0_8px_rgba(201,168,76,0.5)]" />
               </div>
               <div className="hidden sm:block">
-                <p className="text-gold font-black text-xs tracking-[3px] uppercase leading-tight">2º BP CHOQUE</p>
-                <p className="text-gray-500 text-[9px] tracking-[4px] uppercase">Anchieta</p>
+                <p className="text-gold font-black text-xs tracking-[3px] uppercase leading-tight">4º BPChq — COE</p>
+                <p className="text-gray-500 text-[9px] tracking-[2px] uppercase">Comandos e Operações Especiais</p>
               </div>
             </Link>
 

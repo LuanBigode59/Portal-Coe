@@ -108,7 +108,7 @@ export default function PontoEletronico() {
             Ponto Eletrônico
           </h1>
           <p className="text-gray-400 font-medium tracking-wide">
-            Sistema Oficial de Registro de Horas • 2º Batalhão de Choque
+            Sistema Oficial de Registro de Horas • 4º BPChq COE
           </p>
         </div>
       </header>

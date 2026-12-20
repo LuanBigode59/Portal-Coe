@@ -115,7 +115,7 @@ export default function Bulletins() {
       doc.setFontSize(14);
       doc.text("POLÍCIA MILITAR DO ESTADO DE SÃO PAULO", 105, 25, { align: "center" });
       doc.setFontSize(11);
-      doc.text("2º BATALHÃO DE POLÍCIA DE CHOQUE - ANCHIETA", 105, 32, { align: "center" });
+      doc.text("4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS", 105, 32, { align: "center" });
       
       doc.setDrawColor(40, 40, 40);
       doc.line(15, 40, 195, 40);
@@ -152,7 +152,7 @@ export default function Bulletins() {
       doc.setFont("courier", "normal");
       doc.setTextColor(150, 150, 150);
       doc.text(bulletin.assinatura_patente || "Comando Geral", 20, 226);
-      doc.text("2º BP CHOQUE Anchieta", 20, 232);
+      doc.text("4º BPChq — COE", 20, 232);
       
       doc.setFontSize(8);
       doc.text(`Data/Hora: ${new Date(bulletin.assinatura_data).toLocaleString('pt-BR')}`, 20, 242);

@@ -314,7 +314,7 @@ export default function ExamViewer() {
           })
         }).catch(err => console.error("Erro ao enviar webhook do discord", err));
 
-        sendNotification(`Parabéns! Você foi aprovado com nota ${score}. Seu certificado será enviado no grupo do WhatsApp oficial do 2º BPChq Anchieta.`, 'sucesso');
+        sendNotification(`Parabéns! Você foi aprovado com nota ${score}. Seu certificado será enviado no grupo do WhatsApp oficial do 4º BPChq — COE.`, 'sucesso');
       } else {
         sendNotification(`Você reprovou com nota ${score}. Mínimo necessário: ${exam.nota_aprovacao}.`, 'erro');
       }
@@ -415,7 +415,7 @@ export default function ExamViewer() {
               <div className="inline-block bg-mil-black border border-gold/30 p-4 rounded-xl text-center w-full max-w-md">
                 <p className="text-[10px] font-bold text-gold uppercase tracking-widest mb-2">🏅 Curso Concluído</p>
                 <p className="text-sm text-gray-300">
-                  O seu certificado será enviado no grupo do WhatsApp oficial do <strong>2º BPChq Anchieta</strong> em breve.
+                  O seu certificado será enviado no grupo do WhatsApp oficial do <strong>4º BPChq — COE</strong> em breve.
                 </p>
               </div>
             </div>

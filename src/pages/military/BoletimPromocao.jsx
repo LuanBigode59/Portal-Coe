@@ -48,16 +48,16 @@ export default function BoletimPromocao() {
   };
 
   const generatedText = `BOLETIM INTERNO DE PROMOÇÃO
-2BP CHOQUE ANCHIETA — ELITE SP
+4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS
 
 BOLETIM Nº ${formData.numero || '[Nº]'}/${new Date().getFullYear()}
 
 Assunto: Promoção de Militar
 Data: ${formatDate(formData.data)}
-Origem: Comando do 2BP Choque Anchieta
+Origem: Comando do 4º BPChq — COE
 Responsável: ${formData.responsavel || '[Responsável]'}
 
-O Comando do 2BP Choque Anchieta, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.
+O Comando do 4º BPChq — COE, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.
 
 I — MILITAR PROMOVIDO
 
@@ -81,9 +81,9 @@ O Comando reforça que toda promoção representa reconhecimento, mas também ma
 
 V — PUBLICAÇÃO
 
-Publique-se nos canais oficiais do 2BP Choque Anchieta, para ciência da tropa e registro interno.
+Publique-se nos canais oficiais do 4º BPChq — COE, para ciência da tropa e registro interno.
 
-Quartel do 2BP Choque Anchieta — Elite SP
+Quartel do 4º BPChq — COE — Elite SP
 Data: ${formatDate(formData.data)}
 
 ${formData.responsavel || '[Responsável]'}
@@ -145,7 +145,7 @@ Assinatura: _______________________________________`;
       doc.setFontSize(14);
       doc.text("BOLETIM INTERNO DE PROMOÇÃO", 105, 25, { align: "center" });
       doc.setFontSize(11);
-      doc.text("2º BATALHÃO DE POLÍCIA DE CHOQUE ANCHIETA — ELITE SP", 105, 32, { align: "center" });
+      doc.text("4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS", 105, 32, { align: "center" });
       
       doc.setDrawColor(40, 40, 40);
       doc.line(15, 38, 195, 38);
@@ -156,14 +156,14 @@ Assinatura: _______________________________________`;
       doc.text(`BOLETIM Nº ${formData.numero}/${new Date().getFullYear()}`, 20, 48);
       doc.text(`Assunto: Promoção de Militar`, 20, 54);
       doc.text(`Data: ${formatDate(formData.data)}`, 20, 60);
-      doc.text(`Origem: Comando do 2º BP Choque Anchieta`, 20, 66);
+      doc.text(`Origem: Comando do 4º BPChq — COE`, 20, 66);
       doc.text(`Responsável: ${formData.responsavel}`, 20, 72);
 
       let y = 80;
       
       // Parágrafo introdutório
       doc.setFont("helvetica", "normal");
-      const intro = doc.splitTextToSize("O Comando do 2º BP Choque Anchieta, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.", 170);
+      const intro = doc.splitTextToSize("O Comando do 4º BPChq — COE, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.", 170);
       doc.text(intro, 20, y);
       y += (intro.length * 5) + 4;
 
@@ -205,9 +205,9 @@ Assinatura: _______________________________________`;
       ]);
 
       addSection("V — PUBLICAÇÃO", [
-        "Publique-se nos canais oficiais do 2º BP Choque Anchieta, para ciência da tropa e registro interno.",
+        "Publique-se nos canais oficiais do 4º BPChq — COE, para ciência da tropa e registro interno.",
         "",
-        "Quartel do 2º BP Choque Anchieta — Elite SP",
+        "Quartel do 4º BPChq — COE — Elite SP",
         `Data: ${formatDate(formData.data)}`
       ]);
 
@@ -421,7 +421,7 @@ Assinatura: _______________________________________`;
         <div style={{ border: '2px solid #C9A84C', height: '100%', padding: '40px', position: 'relative' }}>
           <div style={{ textAlign: 'center', marginBottom: '20px' }}>
             <h1 style={{ color: '#C9A84C', fontSize: '20px', fontWeight: 'bold', margin: '0 0 8px 0' }}>BOLETIM INTERNO DE PROMOÇÃO</h1>
-            <h2 style={{ fontSize: '14px', fontWeight: 'bold', margin: 0, color: '#C9A84C' }}>2º BATALHÃO DE POLÍCIA DE CHOQUE ANCHIETA — ELITE SP</h2>
+            <h2 style={{ fontSize: '14px', fontWeight: 'bold', margin: 0, color: '#C9A84C' }}>4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS</h2>
             <div style={{ borderBottom: '1px solid #404040', margin: '15px 0' }}></div>
           </div>
 
@@ -429,12 +429,12 @@ Assinatura: _______________________________________`;
             <p style={{ margin: '4px 0' }}>BOLETIM Nº {formData.numero || '[Nº]'}/{new Date().getFullYear()}</p>
             <p style={{ margin: '4px 0' }}>Assunto: Promoção de Militar</p>
             <p style={{ margin: '4px 0' }}>Data: {formatDate(formData.data)}</p>
-            <p style={{ margin: '4px 0' }}>Origem: Comando do 2º BP Choque Anchieta</p>
+            <p style={{ margin: '4px 0' }}>Origem: Comando do 4º BPChq — COE</p>
             <p style={{ margin: '4px 0' }}>Responsável: {formData.responsavel}</p>
           </div>
 
           <p style={{ fontSize: '13px', lineHeight: '1.5', marginBottom: '20px' }}>
-            O Comando do 2º BP Choque Anchieta, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.
+            O Comando do 4º BPChq — COE, no uso de suas atribuições internas, torna pública a promoção abaixo, após avaliação de conduta, disciplina, presença em serviço, respeito à hierarquia, desempenho operacional e comprometimento com o batalhão.
           </p>
 
           <div style={{ marginBottom: '20px' }}>
@@ -463,8 +463,8 @@ Assinatura: _______________________________________`;
 
           <div style={{ marginBottom: '20px' }}>
             <h3 style={{ color: '#C9A84C', fontSize: '14px', fontWeight: 'bold', margin: '0 0 8px 0' }}>V — PUBLICAÇÃO</h3>
-            <p style={{ margin: '0 0 10px 0', fontSize: '13px', lineHeight: '1.5' }}>Publique-se nos canais oficiais do 2º BP Choque Anchieta, para ciência da tropa e registro interno.</p>
-            <p style={{ margin: '4px 0', fontSize: '13px' }}>Quartel do 2º BP Choque Anchieta — Elite SP</p>
+            <p style={{ margin: '0 0 10px 0', fontSize: '13px', lineHeight: '1.5' }}>Publique-se nos canais oficiais do 4º BPChq — COE, para ciência da tropa e registro interno.</p>
+            <p style={{ margin: '4px 0', fontSize: '13px' }}>Quartel do 4º BPChq — COE — Elite SP</p>
             <p style={{ margin: '4px 0', fontSize: '13px' }}>Data: {formatDate(formData.data)}</p>
           </div>
 

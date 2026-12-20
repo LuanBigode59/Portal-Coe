@@ -138,7 +138,7 @@ export const userService = {
           promocoes: [],
           condecoracoes: [],
           historico: [
-            { data: new Date().toISOString(), tipo: 'Ingresso', descricao: 'Ingresso manual no 2º BP Choque.' }
+            { data: new Date().toISOString(), tipo: 'Ingresso', descricao: 'Ingresso manual no 4º BPChq — COE.' }
           ]
         }
       ])
@@ -182,7 +182,7 @@ export const userService = {
     const historicoEntry = { 
       data: new Date().toISOString(), 
       tipo: 'Reintegração', 
-      descricao: 'Reintegrado ao 2º BP Choque por determinação do Comando.' 
+      descricao: 'Reintegrado ao 4º BPChq — COE por determinação do Comando.' 
     };
 
     const updates = {

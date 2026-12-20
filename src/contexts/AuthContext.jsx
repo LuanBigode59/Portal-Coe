@@ -27,16 +27,32 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check active sessions and sets the user
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        fetchProfile(session.user.id);
-      } else {
+    let isMounted = true;
+
+    // Safety timeout: if Supabase takes longer than 2 seconds or network/DNS fails, unlock the UI
+    const timeoutId = setTimeout(() => {
+      if (isMounted) {
         setLoading(false);
       }
-    });
+    }, 2000);
+
+    // Check active sessions and sets the user
+    supabase.auth.getSession()
+      .then(({ data }) => {
+        if (!isMounted) return;
+        if (data?.session) {
+          fetchProfile(data.session.user.id);
+        } else {
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        console.warn('Falha ao verificar sessão no Supabase:', err);
+        if (isMounted) setLoading(false);
+      });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isMounted) return;
       if (session) {
         fetchProfile(session.user.id);
       } else {
@@ -45,7 +61,11 @@ export function AuthProvider({ children }) {
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      isMounted = false;
+      clearTimeout(timeoutId);
+      subscription?.unsubscribe();
+    };
   }, []);
 
   const fetchProfile = async (userId, throwOnBlocked = false) => {
@@ -83,12 +103,26 @@ export function AuthProvider({ children }) {
 
   const login = async (cpf, senha) => {
     const email = `${cpf}@provaschoque.com.br`;
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password: senha,
-    });
-    if (error) throw new Error("Credenciais inválidas.");
-    await fetchProfile(data.user.id, true);
+    let res;
+    try {
+      res = await supabase.auth.signInWithPassword({
+        email,
+        password: senha,
+      });
+    } catch (networkErr) {
+      console.error('Supabase connection error:', networkErr);
+      throw new Error("Erro de conexão com o banco de dados. O projeto Supabase está offline, pausado ou inacessível.");
+    }
+
+    if (res.error) {
+      const msg = res.error.message || '';
+      if (msg.includes('fetch') || msg.includes('network') || res.error.status === 0 || res.error.name === 'AuthRetryableFetchError') {
+        throw new Error("Erro de conexão com o banco de dados. O projeto Supabase está offline, pausado ou inacessível.");
+      }
+      throw new Error("Credenciais inválidas (Matrícula ou senha incorreta).");
+    }
+
+    await fetchProfile(res.data.user.id, true);
   };
 
   const register = async (cpf, senha, nome, whatsapp) => {
@@ -179,6 +213,15 @@ export function AuthProvider({ children }) {
 
   const isCommandLevel = isAdmin || user?.cargo === 'capitao';
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center text-white">
+        <div className="w-12 h-12 border-4 border-amber-500/20 border-t-amber-500 rounded-full animate-spin mb-4" />
+        <p className="text-gray-400 font-mono text-xs tracking-widest uppercase animate-pulse">Carregando Sistema...</p>
+      </div>
+    );
+  }
+
   return (
     <AuthContext.Provider value={{
       user, loading, login, register, logout,
@@ -186,7 +229,7 @@ export function AuthProvider({ children }) {
       hasPermission, hasMinLevel, isCommandLevel, userRankLevel,
       isCorregedoria, corregedoriaRole
     }}>
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 }

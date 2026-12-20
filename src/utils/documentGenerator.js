@@ -77,7 +77,7 @@ export const generatePDF = async (docObj) => {
     pdf.setFontSize(14);
     pdf.text("POLÍCIA MILITAR DO ESTADO DE SÃO PAULO", 105, 25, { align: "center" });
     pdf.setFontSize(11);
-    pdf.text("2º BATALHÃO DE POLÍCIA DE CHOQUE - ANCHIETA", 105, 32, { align: "center" });
+    pdf.text("4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS", 105, 32, { align: "center" });
     
     pdf.setDrawColor(40, 40, 40);
     pdf.line(15, 40, 195, 40);
@@ -142,7 +142,7 @@ export const generatePDF = async (docObj) => {
       pdf.setFont("courier", "normal");
       pdf.setTextColor(150, 150, 150);
       pdf.text(docObj.assinatura_patente || "Comando Geral", 20, 226);
-      pdf.text("2º BP CHOQUE Anchieta", 20, 232);
+      pdf.text("4º BPChq — COE", 20, 232);
       
       pdf.setFontSize(8);
       pdf.text(`Data/Hora: ${new Date(docObj.assinatura_data).toLocaleString('pt-BR')}`, 20, 242);
@@ -177,7 +177,7 @@ export const generatePDF = async (docObj) => {
     // Rodapé
     pdf.setFontSize(8);
     pdf.setTextColor(100, 100, 100);
-    pdf.text("DOCUMENTO INSTITUCIONAL OFICIAL - ACESSO RESTRITO CHOQUE ANCHIETA", 105, 280, { align: "center" });
+    pdf.text("DOCUMENTO INSTITUCIONAL OFICIAL - ACESSO RESTRITO 4º BPChq COE", 105, 280, { align: "center" });
 
     pdf.save(`Documento_Oficial_${docObj.tipo}_${docObj.id.split('-')[0]}.pdf`);
   } catch (err) {

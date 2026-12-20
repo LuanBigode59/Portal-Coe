@@ -126,9 +126,10 @@ export default function Sidebar() {
         </div>
         <div className="text-center">
           <h1 className="text-gold font-black text-[11px] tracking-[3px] uppercase drop-shadow-md">Portal Oficial</h1>
-          <p className="text-gold-light/60 text-[9px] tracking-[3px] uppercase mt-1">2º Batalhão de Choque</p>
+          <p className="text-gold-light/60 text-[9px] tracking-[3px] uppercase mt-1">4º BPChq</p>
 
-          <p className="text-army-green-light font-black text-[12px] tracking-[4px] drop-shadow-sm">ANCHIETA</p>
+          <p className="text-army-green-light font-black text-[12px] tracking-[4px] drop-shadow-sm">COE</p>
+          <p className="text-gray-500 text-[7px] tracking-[1.5px] uppercase mt-0.5">Comandos e Operações Especiais</p>
         </div>
       </div>
 
@@ -254,7 +255,7 @@ export default function Sidebar() {
         )}
         
         <p className="text-center text-[9px] text-gray-600 mt-4 font-bold tracking-widest uppercase">
-          © 2026 — 2º BP Choque
+          © 2026 — 4º BPChq COE
         </p>
         <p className="text-center text-[8px] text-gray-700 mt-1 tracking-widest font-mono">
           v2.0.0 — Portal Oficial

@@ -238,7 +238,7 @@ export default function Statistics() {
       {/* Summary footer */}
       <div className="hero-card p-5 border border-gray-800 text-center">
         <p className="text-[10px] font-mono text-gray-600 uppercase tracking-widest">
-          2º Batalhão de Polícia de Choque Anchieta — Dados em tempo real via Supabase
+          4º BPChq COE — Comandos e Operações Especiais — Dados em tempo real via Supabase
         </p>
         <p className="text-[9px] text-gray-800 mt-1">
           Última atualização: {new Date().toLocaleString('pt-BR')}

@@ -286,7 +286,7 @@ export default function Dashboard() {
 
   return (
     <div className="animate-fadeIn pb-10">
-      <Topbar title="PORTAL ANCHIETA" subtitle={`Bem-vindo, ${user?.nome}`} />
+      <Topbar title="PORTAL COE" subtitle={`Bem-vindo, ${user?.nome}`} />
 
       {/* Hero Central Command Card */}
       <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-gradient-to-r from-mil-dark via-[#111] to-[#0a0a0a] p-6 sm:p-8 mb-8 shadow-[0_10px_40px_rgba(201,168,76,0.15)]">
@@ -304,7 +304,7 @@ export default function Dashboard() {
           <div className="text-center sm:text-left flex-1">
             <h2 className="text-2xl sm:text-3xl font-black text-gray-100 tracking-wide">{user?.nome}</h2>
             <div className="flex items-center justify-center sm:justify-start gap-3 mt-2 flex-wrap">
-              <span className="badge-gold !text-xs !px-3 !py-1">{cargoLabels[user?.cargo] || user?.cargo?.replace('_', ' ').toUpperCase() || 'PORTAL ANCHIETA'}</span>
+              <span className="badge-gold !text-xs !px-3 !py-1">{cargoLabels[user?.cargo] || user?.cargo?.replace('_', ' ').toUpperCase() || '4º BPChq COE'}</span>
               <span className="badge-steel font-mono">ID: {user?.cpf}</span>
             </div>
             <p className="text-gold mt-3 font-mono text-sm uppercase tracking-widest">{cargoLabels[user?.patente] || user?.patente}</p>

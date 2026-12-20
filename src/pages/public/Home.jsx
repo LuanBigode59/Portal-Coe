@@ -65,13 +65,13 @@ export default function Home() {
               Polícia Militar do Estado de São Paulo
             </p>
             <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white tracking-tight leading-tight mb-2">
-              <span className="block">2º Batalhão de Polícia</span>
-              <span className="block text-gold-gradient">de Choque</span>
+              <span className="block">4º Batalhão de Polícia</span>
+              <span className="block text-gold-gradient">de Choque — COE</span>
             </h1>
             <div className="flex items-center justify-center gap-4 mt-4 mb-6">
               <div className="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold/50" />
-              <p className="text-army-green-light font-black text-lg sm:text-2xl tracking-[6px] sm:tracking-[10px] uppercase">
-                Anchieta
+              <p className="text-army-green-light font-black text-sm sm:text-xl tracking-[4px] sm:tracking-[6px] uppercase">
+                Comandos e Operações Especiais
               </p>
               <div className="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold/50" />
             </div>
@@ -172,7 +172,7 @@ export default function Home() {
                 Hierarquia <span className="text-choque-gradient">Militar</span>
               </h2>
               <p className="text-gray-500 mb-8 leading-relaxed">
-                Do Tenente-Coronel ao Soldado 2ª Classe — conheça cada patente, suas responsabilidades e funções dentro do 2º BP Choque Anchieta.
+                Do Tenente-Coronel ao Soldado 2ª Classe — conheça cada patente, suas responsabilidades e funções dentro do 4º BPChq — COE.
               </p>
               <Link to="/hierarquia" className="btn-outline-gold inline-flex items-center gap-2">
                 Ver Hierarquia Completa <MdArrowForward />
@@ -212,7 +212,7 @@ export default function Home() {
             Pronto para <span className="text-choque-gradient">Servir</span>?
           </h2>
           <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-            Aliste-se no 2º Batalhão de Polícia de Choque Anchieta e faça parte de uma força comprometida com a excelência.
+            Aliste-se no 4º Batalhão de Polícia de Choque — COE (Comandos e Operações Especiais) e faça parte de uma força comprometida com a excelência.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/recrutamento" className="btn-choque !px-10 !py-4 !text-base !tracking-widest uppercase">

@@ -46,7 +46,7 @@ export default function Operations() {
       doc.setFontSize(14);
       doc.text("POLÍCIA MILITAR DO ESTADO DE SÃO PAULO", 105, 25, { align: "center" });
       doc.setFontSize(12);
-      doc.text("2º BATALHÃO DE POLÍCIA DE CHOQUE - ANCHIETA", 105, 32, { align: "center" });
+      doc.text("4º BPChq COE — COMANDOS E OPERAÇÕES ESPECIAIS", 105, 32, { align: "center" });
       
       doc.setDrawColor(40, 40, 40);
       doc.line(15, 40, 195, 40);
@@ -102,7 +102,7 @@ export default function Operations() {
       
       doc.setFontSize(8);
       doc.setTextColor(100, 100, 100);
-      doc.text("DOCUMENTO OFICIAL PMESP - CHOQUE ANCHIETA - ACESSO RESTRITO", 105, 275, { align: "center" });
+      doc.text("DOCUMENTO OFICIAL PMESP - 4º BPChq COE - ACESSO RESTRITO", 105, 275, { align: "center" });
 
       doc.save(`Relatorio_Operacao_${op.nome.replace(/\s+/g, '_')}.pdf`);
       sendNotification("PDF gerado com sucesso!", "sucesso");

@@ -62,7 +62,7 @@ export default function Copom() {
           </div>
           <div>
             <h1 className="text-xl font-black text-white tracking-[0.2em] uppercase">C.O.P.O.M.</h1>
-            <p className="text-[10px] text-army-green-light tracking-widest">Centro de Operações Militares — 2º BP CHOQUE</p>
+            <p className="text-[10px] text-army-green-light tracking-widest">Centro de Operações Militares — 4º BPChq COE</p>
           </div>
         </div>
         

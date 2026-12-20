@@ -1,4 +1,4 @@
-// ========== MEDALHAS DO SISTEMA — 2º BP CHOQUE ==========
+// ========== MEDALHAS DO SISTEMA — 4º BPChq COE ==========
 
 export const medalTypes = {
   OPERACAO: 'operacao',

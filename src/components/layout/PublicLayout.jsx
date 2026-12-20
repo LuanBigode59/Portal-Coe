@@ -31,9 +31,9 @@ export default function PublicLayout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h3 className="text-gold font-black text-sm tracking-[3px] uppercase mb-4">2º BP CHOQUE</h3>
+              <h3 className="text-gold font-black text-sm tracking-[3px] uppercase mb-4">4º BPChq — COE</h3>
               <p className="text-gray-500 text-sm leading-relaxed">
-                Batalhão de Polícia de Choque Anchieta — PMESP. 
+                Comandos e Operações Especiais — PMESP. 
                 Servindo com honra, disciplina e coragem na defesa da sociedade.
               </p>
             </div>
@@ -49,15 +49,15 @@ export default function PublicLayout() {
             <div>
               <h4 className="text-gray-300 font-bold text-xs uppercase tracking-widest mb-4">Contato</h4>
               <ul className="space-y-2 text-sm text-gray-500">
-                <li>WhatsApp: 2º BP Choque Anchieta</li>
+                <li>WhatsApp: 4º BPChq — COE</li>
                 <li>Comando: {commander}</li>
-                <li>Cidade: Anchieta</li>
+                <li>Unidade: Comandos e Operações Especiais</li>
               </ul>
             </div>
           </div>
           <div className="border-t border-mil-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-[10px] text-gray-600 tracking-widest uppercase font-mono">
-              © 2026 — 2º Batalhão de Polícia de Choque Anchieta — PMESP
+              © 2026 — 4º BPChq COE — Comandos e Operações Especiais — PMESP
             </p>
             <p className="text-[9px] text-gray-700 font-mono tracking-wider">
               Portal Oficial v2.0.0

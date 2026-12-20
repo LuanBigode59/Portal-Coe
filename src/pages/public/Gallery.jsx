@@ -46,7 +46,7 @@ export default function Gallery() {
             <span className="text-gold-gradient">Galeria</span>
           </h1>
           <p className="text-gray-500 max-w-2xl mx-auto">
-            Registros fotográficos e audiovisuais das operações, treinamentos e eventos do 2º BP Choque.
+            Registros fotográficos e audiovisuais das operações, treinamentos e eventos do 4º BPChq — COE.
           </p>
         </div>
 

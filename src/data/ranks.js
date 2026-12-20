@@ -1,4 +1,4 @@
-// ========== HIERARQUIA MILITAR COMPLETA — 2º BP CHOQUE ==========
+// ========== HIERARQUIA MILITAR COMPLETA — 4º BPChq COE ==========
 
 export const rankCategories = {
   OFFICER: 'officer',
@@ -24,7 +24,7 @@ export const ranks = [
       'Representação institucional'
     ],
     functions: [
-      'Comandante do 2º BP Choque',
+      'Comandante do 4º BPChq — COE',
       'Autoridade máxima do batalhão',
       'Responsável pela disciplina e ordem'
     ]
